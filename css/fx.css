@@ -406,7 +406,6 @@ main, .site-footer { position: relative; z-index: 2; }
 .journey__hud .num { font-family: var(--f-display); font-size: 15px; letter-spacing: 0.1em; min-width: 4ch; }
 .journey__bar { flex: 0 1 220px; height: 2px; background: rgba(255, 255, 255, 0.2); border-radius: 2px; overflow: hidden; }
 .journey__bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--pink), var(--peach)); transform-origin: left; transform: scaleX(0); }
-@media (prefers-reduced-motion: reduce) { .journey, .night { display: none; } }
 
 
 .dark .label { color: var(--on-dark-2); }
@@ -628,8 +627,7 @@ main, .site-footer { position: relative; z-index: 2; }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  .reveal, .lines > .line > span { opacity: 1; transform: none; }
-  .words .w { opacity: 1; }
+  /* decorative loops only: scroll animation and fade-ins stay on */
+  .backdrop::before, .backdrop::after, .pill, .scroll-hint__line::after, .cta--vivid, .cta--vivid::after { animation: none; }
   .is-first .loader { display: none; }
 }

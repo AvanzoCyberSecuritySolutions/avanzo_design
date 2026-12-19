@@ -72,7 +72,7 @@
 
   /* ---------------- Smooth scroll ---------------- */
   var lenis = null;
-  if (window.Lenis && !reduceMotion) {
+  if (window.Lenis) {
     lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true });
   }
 
@@ -152,7 +152,7 @@
   function updateWords() {
     wordBlocks.forEach(function (b) {
       var r = b.el.getBoundingClientRect();
-      var p = reduceMotion ? 1 : clamp((vh * 0.85 - r.top) / (r.height + vh * 0.3), 0, 1);
+      var p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.3), 0, 1);
       var n = Math.round(p * b.words.length);
       if (n === b.last) return;
       for (var i = 0; i < b.words.length; i++) b.words[i].classList.toggle("on", i < n);
@@ -167,7 +167,7 @@
   var hsDist = 0, hsActive = false;
   function sizeHS() {
     if (!hs) return;
-    hsActive = vw > 900 && !reduceMotion;
+    hsActive = vw > 900;
     hs.classList.toggle("hs--static", !hsActive);
     if (!hsActive) { hs.style.height = ""; hsTrack.style.transform = ""; return; }
     hsDist = Math.max(0, hsTrack.scrollWidth - vw);
@@ -184,7 +184,7 @@
   /* ---------------- Scroll film (journey) ----------------
      Scroll position drives the 3D camera like scrubbing a video.
      jt goes 0 → 1 from the top of the page to the end of the journey. */
-  var journey = reduceMotion ? null : document.querySelector("[data-journey]");
+  var journey = document.querySelector("[data-journey]");
   var night = document.querySelector(".night");
   var heroEl = document.querySelector(".hero");
   var caps = journey ? Array.prototype.map.call(journey.querySelectorAll(".journey__cap"), function (el) {
@@ -533,30 +533,30 @@
       resize: resize,
       render: function (time) {
         if (!active) return;
-        var t = time * 0.001, m = reduceMotion ? 0 : 1;
+        var t = time * 0.001;
         var r = sec.getBoundingClientRect();
         var prog = clamp((vh - r.top) / (vh + r.height), 0, 1);
         var v = clamp((prog - 0.06) / 0.32, 0, 1);
-        var gather = reduceMotion ? 1 : 1 - Math.pow(1 - v, 3);
+        var gather = 1 - Math.pow(1 - v, 3);
         var spread = 1 - gather;
 
         ry += (mouse.nx * 0.22 - ry) * 0.04;
         rx += (mouse.ny * 0.12 - rx) * 0.04;
         group.position.set(base.x, base.y, 0);
         group.scale.setScalar(base.s);
-        group.rotation.y = (-0.12 + prog * 0.24) * m + ry * m;
-        group.rotation.x = rx * m;
+        group.rotation.y = -0.12 + prog * 0.24 + ry;
+        group.rotation.x = rx;
 
         items.forEach(function (it) {
-          var bob = Math.sin(t * 0.8 + it.f) * 0.06 * m;
+          var bob = Math.sin(t * 0.8 + it.f) * 0.06;
           it.o.position.set(
             it.p[0] + it.d[0] * spread * 1.4,
             it.p[1] + it.d[1] * spread * 1.4 + bob,
             it.p[2] + it.d[2] * spread * 1.4
           );
           it.o.rotation.set(
-            it.r[0] + Math.sin(t * 0.5 + it.f) * 0.03 * m + spread * 0.5,
-            it.r[1] + Math.cos(t * 0.45 + it.f) * 0.045 * m + spread * 0.8,
+            it.r[0] + Math.sin(t * 0.5 + it.f) * 0.03 + spread * 0.5,
+            it.r[1] + Math.cos(t * 0.45 + it.f) * 0.045 + spread * 0.8,
             it.r[2] + spread * 0.3
           );
           // shadow follows the piece; higher up = larger, fainter
@@ -732,26 +732,25 @@
       render: function (time, jt, dark) {
         var t = time * 0.001;
         var dt = Math.min(0.05, (t - lastT) || 0.016); lastT = t;
-        var m = reduceMotion ? 0 : 1;
         if (hasJourney && jt >= 0) { renderJourney(t, dt, jt, dark); return; }
         // fade out the object once the first viewport is scrolled past
         var p = clamp(scrollY / (vh * 1.1), 0, 1);
 
         ry += (mouse.nx * 0.45 - ry) * 0.05;
         rx += (mouse.ny * 0.3 - rx) * 0.05;
-        world.rotation.y = ry * m;
-        world.rotation.x = rx * m;
+        world.rotation.y = ry;
+        world.rotation.x = rx;
 
         spinBoost += (Math.abs(scrollVel) * 0.02 - spinBoost) * 0.1;
         gyro.position.x = base.x + p * (vw < 900 ? 0 : 0.8);
-        gyro.position.y = base.y + Math.sin(t * 0.9) * 0.08 * m + p * 1.4;
+        gyro.position.y = base.y + Math.sin(t * 0.9) * 0.08 + p * 1.4;
         gyro.scale.setScalar(base.s * (1 - p * 0.15));
-        gyro.rotation.y += dt * 0.15 * m;
+        gyro.rotation.y += dt * 0.15;
         gyro.rotation.z = p * 0.8;
 
         holders.forEach(function (o, i) {
-          o.h.rotation.z += o.spin * dt * m * (1 + spinBoost * 3);
-          o.pivot.rotation.x = o.tilt[0] + Math.sin(t * 0.4 + i) * 0.12 * m + p * (i % 2 ? 0.9 : -0.9);
+          o.h.rotation.z += o.spin * dt * (1 + spinBoost * 3);
+          o.pivot.rotation.x = o.tilt[0] + Math.sin(t * 0.4 + i) * 0.12 + p * (i % 2 ? 0.9 : -0.9);
         });
 
         shadow.position.x = gyro.position.x;
