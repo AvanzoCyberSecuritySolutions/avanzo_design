@@ -226,8 +226,8 @@
       var subject = "Project enquiry from " + d.get("name");
       var text = d.get("message") + "\n\n— " + d.get("name") + " (" + d.get("email") + ")";
       var note = form.querySelector(".form-note");
-      if (note) note.textContent = "Opening your mail app… If nothing happens, write to info@avanzosolutions.in";
-      window.location.href = "mailto:info@avanzosolutions.in?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+      if (note) note.textContent = "Opening your mail app… If nothing happens, write to info@avanzo.in";
+      window.location.href = "mailto:info@avanzo.in?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
     });
   }
 
@@ -374,7 +374,7 @@
       var lw = w * 0.5, lh = logo.naturalWidth ? lw * logo.naturalHeight / logo.naturalWidth : 0;
       drawLogo(g, (w - lw) / 2, h * 0.43 - lh / 2, lw);
       g.fillStyle = "#8a8795"; g.font = BODY(24); g.textAlign = "center";
-      g.fillText("info@avanzosolutions.in", w / 2, h - 92);
+      g.fillText("info@avanzo.in", w / 2, h - 92);
       g.fillText("+91 73561 11128", w / 2, h - 58);
     });
     var cardBack = canvasTex(1260, 720, function (g, w, h) {
