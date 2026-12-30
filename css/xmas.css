@@ -1,0 +1,62 @@
+/* Christmas layer — home page only. See js/xmas.js. */
+
+/* the village sits along the bottom of the first screen */
+.hero { position: relative; isolation: isolate; --village: clamp(250px, 42svh, 500px); padding-bottom: calc(var(--village) * 0.66); gap: 14px; }
+.hero__title { font-size: clamp(48px, min(9vw, 12.5svh), 172px); }
+.hero__bottom { padding-top: 16px; }
+.hero__top { align-items: center; }
+
+.xmas__village { position: absolute; left: 0; right: 0; bottom: 0; height: var(--village); z-index: -1; pointer-events: none; }
+.xmas__village svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+
+.xmas__pill {
+  position: relative; padding: 11px 22px 9px; border-radius: 12px;
+  background: #241246; color: #fff; font-size: 13px; font-weight: 600;
+  box-shadow: 0 12px 28px rgba(36, 18, 70, 0.22);
+}
+.xmas__pill::before { /* snow resting on top */
+  content: ""; position: absolute; left: 3px; right: 3px; top: -5px; height: 11px; border-radius: 9px 11px 6px 8px; background: #fff;
+  clip-path: path("M0 0 H600 V7 Q560 11 520 6 T440 7 Q410 5 385 9 T320 7 Q290 4 260 7 T185 8 Q160 13 135 7 T65 7 Q40 11 20 6 T0 8 Z");
+}
+.hero .btn--ghost { background: rgba(255, 255, 255, 0.82); }
+.hero .btn--ghost:hover { background: transparent; }
+/* short laptop screens: tighten so the whole village stays on the first screen */
+@media (min-width: 901px) and (max-height: 780px) {
+  .hero { --village: 38svh; padding-top: 88px; padding-bottom: calc(var(--village) * 0.55); gap: 8px; }
+  .hero__title { font-size: clamp(44px, 10.6svh, 110px); }
+  .hero__bottom { padding-top: 10px; }
+  .hero__bottom .lead { font-size: 15px; max-width: 58ch; }
+  .hero__bottom .btn { height: 46px; }
+  .hero__bottom .btn__icon { width: 32px; height: 32px; }
+}
+@media (max-width: 900px) {
+  .hero { --village: clamp(230px, 34svh, 340px); padding-bottom: calc(var(--village) * 0.82); }
+  .hero__title { font-size: clamp(48px, 12.5vw, 110px); }
+  .hero__bottom .lead { font-size: 15px; }
+}
+
+/* snow over the page, under the header and menu */
+.xm-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 80; pointer-events: none; }
+
+/* header decorations */
+.xm-lights {
+  position: absolute; left: 0; right: 0; top: 0; height: 14px; overflow: hidden;
+  display: flex; justify-content: space-between; pointer-events: none;
+  background: linear-gradient(#47306b, #47306b) 0 2px / 100% 1px no-repeat;
+}
+.xm-lights i {
+  flex: 0 0 7px; height: 10px; margin-top: 3px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c); box-shadow: 0 0 10px 2px var(--c);
+  animation: xmTwinkle 1.6s ease-in-out infinite;
+}
+@media (max-width: 700px) { .xm-lights i:nth-child(n+17) { display: none; } }
+.site-header .brand { position: relative; }
+.xm-hat { position: absolute; width: 30px; height: 25px; left: -10px; top: -8px; transform: rotate(-18deg); pointer-events: none; }
+
+/* ---------- Village ---------- */
+.xm-twinkle { animation: xmTwinkle 2.2s ease-in-out infinite; }
+@keyframes xmTwinkle { 50% { opacity: 0.35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .xm-lights i, .xm-twinkle { animation: none; }
+}
