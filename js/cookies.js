@@ -50,5 +50,4 @@
         if (e.target.closest('[data-cookie-open]')) open(true);
     });
 
-    if (!read()) open(false);
 })();
