@@ -32,7 +32,7 @@
             ? '<p><strong>Essential cookies</strong> (always on): needed for the site to work and stay secure.</p>' +
               '<p><label><input type="checkbox" id="cookieAnalytics"> <strong>Analytics cookies</strong> (off until switched on): help us understand which pages are useful.</label></p>' +
               '<div class="cookie-actions"><button type="button" data-act="save">Save my choices</button></div>'
-            : '<p>We use essential storage to run this website. With your permission, we would also like to use analytics cookies to understand how visitors use the site. <a href="https://avanzo.co.in/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a></p>' +
+            : '<p>We use essential storage to run this website. With your permission, we would also like to use analytics cookies to understand how visitors use the site. <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a></p>' +
               '<div class="cookie-actions"><button type="button" data-act="accept">Accept</button><button type="button" data-act="reject">Reject</button><button type="button" data-act="settings">Settings</button></div>';
         document.body.appendChild(box);
         var toggle = box.querySelector('#cookieAnalytics');
