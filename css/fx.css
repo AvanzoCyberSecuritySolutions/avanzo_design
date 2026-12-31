@@ -559,7 +559,7 @@ main, .site-footer { position: relative; z-index: 2; }
 .socials { display: flex; gap: 8px; }
 .socials a { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--card); color: var(--ink-2); box-shadow: 0 4px 14px rgba(14,13,18,0.06); transition: background 0.3s, color 0.3s, transform 0.4s var(--ease); }
 .socials a:hover { background: var(--ink); color: #fff !important; transform: translateY(-3px); }
-.footer-legal { position: relative; text-align: center; padding: 58px var(--gutter) calc(48px + env(safe-area-inset-bottom, 0px)); background: #4e0772; color: #fff; font-family: "Inter", sans-serif; font-size: 15px; line-height: 1.9; }
+.footer-legal { position: relative; text-align: center; padding: 58px var(--gutter) calc(48px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(120deg, var(--deep), #3b1650 55%, #6d2f7c); color: #fff; font-family: "Inter", sans-serif; font-size: 15px; line-height: 1.9; }
 .footer-legal::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; border-top: 1px solid rgba(255,255,255,0.2); }
 .footer-legal p { margin: 0; }
 .footer-legal .footer-legal__copy { font-size: 17px; color: rgba(255,255,255,0.8); margin-bottom: 26px; }
